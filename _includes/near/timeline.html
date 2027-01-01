@@ -1,0 +1,10 @@
+<ol class="timeline">
+  {% for item in include.items %}
+    {% assign month = item.news_date | date: "%b %Y" %}
+    <li>
+      {% if forloop.first or month != previous_month %}<time datetime="{{ item.news_date }}">{{ month }}</time>{% endif %}
+      <p>{% if item.paperurl %}Our paper <a href="{{ item.paperurl }}">{{ item.title | escape }}</a> {% endif %}{{ item.announcement }}</p>
+    </li>
+    {% assign previous_month = month %}
+  {% endfor %}
+</ol>

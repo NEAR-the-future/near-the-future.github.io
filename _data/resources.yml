@@ -1,0 +1,6 @@
+- title: Espikify
+  url: https://github.com/NEAR-the-future/Espikify
+  description: Export a spiking neural network trained in PyTorch to C headers and runtime files for the ESP32-S3.
+- title: RC-Koopman
+  url: https://github.com/NEAR-the-future/RC-Koopman
+  description: Explore the code behind our work on identifying nonlinear systems with reservoir computing and Koopman operators.

@@ -1,0 +1,13 @@
+- id: airpulse
+  topic: flight
+  title: AirPulse
+  video: 1apLq2UFdACOAbECE_ew57ekD_iqtuzAv
+  homepage_video: 1QoJkmixaQzAVjGjl8l2fr6KwsNS-ebjn
+  label: Flight demo
+  text: Watch a 26-gram, tailless robot fly untethered. Two compliant wings provide lift while onboard feedback controls the robot’s orientation.
+- id: snn
+  topic: neuron
+  title: Spiking neural networks in flight
+  video: 1xTRBgWUYzSzPMmz2Gtlh-DfO-Z2Iks4q
+  label: CoRL 2026 visual abstract
+  text: See how a spiking neural network estimates the robot’s state and controls flight on a microcontroller small enough to carry onboard.

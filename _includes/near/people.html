@@ -1,0 +1,55 @@
+<section id="people" class="band tint">
+  <div class="wrap">
+    {% if page.home %}<h2>People</h2>{% else %}<h1>People</h1>{% endif %}
+    <p class="team-philosophy"><strong>We believe ambitious research is a team achievement.</strong> Each of us stands on the shoulders of the team, and great success comes from shared curiosity, trust, rigor, and hands-on work.</p>
+    <article id="weibin" class="pi" aria-labelledby="pi-name">
+      <div class="member">
+        <img loading="lazy" src="/assets/near/thumbs/weibin.webp" width="200" height="200" alt="">
+        <h3 id="pi-name">Dr. Weibin Gu</h3>
+        <span>Principal Investigator</span>
+      </div>
+      <div class="pi-desc">
+        <p>Dr. Weibin Gu is a Postdoctoral Fellow and Shuimu Tsinghua Scholar at the Institute for AI Industry Research (AIR), Tsinghua University, where he collaborates with <a href="https://air.tsinghua.edu.cn/en/info/1046/1188.htm">Prof. Ya-Qin Zhang</a> and Dr. Chao Gao. His research focuses on nonlinear control, trustworthy robot learning, and bio-inspired robotics. He earned his Ph.D. in Electronics and Communications Engineering (2024) <em>cum laude</em> from Politecnico di Torino under the supervision of <a href="https://www.polito.it/en/staff?p=039906">Prof. Alessandro Rizzo</a>, where his doctoral research was supported by the 2021 Amazon Research Award. He also holds an M.Sc. in Mechatronic Engineering (2017) from Politecnico di Torino and dual B.Sc.s in Mechanical Engineering (2015) from Tongji University and Politecnico di Torino. Dr. Gu has published over 15 papers in leading international journals and conferences such as Nature Communications, RA-L, and CoRL. He also holds 4 Chinese patents, and regularly serves as a reviewer for prominent venues including CDC, ACC, ICRA, Automatica, and Nature Machine Intelligence. He was selected for the Postdoctoral Overseas Talent Introduction Program (2024) and funded by the China Postdoctoral Science Foundation (2025). Moving beyond research, Dr. Gu is passionate about translating scientific insights into real-world impact by leading teams, prototyping robots, and developing innovative, market-ready technologies that solve tangible industrial challenges. He also explores robotics as a medium for art, driven by the belief that machines should be expressive as well as efficient, and that cutting-edge technology should be within everyone's reach.</p>
+        <p class="pi-links">
+          <a href="{{ site.data.scholar.profile_url | escape }}">
+            <svg class="octicon" aria-hidden="true" viewBox="0 0 24 24"><path d="M0 10 12 0l12 10-5.4 4.5a7 7 0 0 0-13.2 0Z"/><circle cx="12" cy="17" r="6"/></svg>Google Scholar
+          </a>
+          <span class="pi-citation-badge" data-source="https://api.github.com/repos/{{ site.repository }}/contents/_data/scholar.yml">
+            <strong>{{ site.data.scholar.citations }} citations</strong> · updated <time datetime="{{ site.data.scholar.checked_at }}">{{ site.data.scholar.checked_at }}</time>
+          </span>
+          <a href="mailto:{{ site.author.email }}">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Email
+          </a>
+          <a href="https://www.linkedin.com/in/wgu938">
+            <svg class="octicon" aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M3 1h18a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2Zm3.1 3a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 1 0 0-3.8ZM4.5 9.2V20h3.2V9.2Zm5.4 0V20h3.2v-5.5c0-3.4 3.9-3.5 3.9 0V20h3.2v-6.4c0-5.2-5-5.8-7.2-3V9.2Z"/></svg>LinkedIn
+          </a>
+          <a href="https://x.com/wgu938" aria-label="X @wgu938">
+            <svg class="octicon" aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M1 2h6.6l5.6 7.5L19.6 2H22l-7.7 9 8.3 11H16l-6-8-7 8H.6l8.3-9.5ZM4.4 3.7l12.5 16.6h2.3L6.7 3.7Z"/></svg>@wgu938
+          </a>
+        </p>
+      </div>
+    </article>
+    {% assign rows = site.data.team | group_by_exp: "member", "member.row | default: 'members'" %}
+    {% for row in rows %}
+      {% if row.name == 'featured' and site.show_collaborators == false %}{% continue %}{% endif %}
+      <h3 class="group-heading" id="{{ row.name }}">{% if row.name == 'featured' %}Collaborators{% else %}Team members{% endif %}</h3>
+      <div class="team team--{{ row.name }}" aria-labelledby="{{ row.name }}" role="group">
+        {% for member in row.items %}
+          <div class="member">
+            {% if member.photo %}
+              <img loading="lazy" src="/images/people/{{ member.photo }}" alt="">
+            {% else %}
+              <div class="initials" aria-hidden="true">{{ member.initials }}</div>
+            {% endif %}
+            <strong>{{ member.name }}</strong>
+            <span>{{ member.role }}</span>
+            {% if member.interests %}<p>{{ member.interests | replace: ', ', '<br>' }}</p>{% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    {% endfor %}
+    <h3 class="group-heading" id="alumni">Alumni</h3>
+    {% include near/alumni-list.html limit=20 %}
+    <p class="more-link"><a href="/alumni/" aria-label="Show more alumni">Show more <span aria-hidden="true">→</span></a></p>
+  </div>
+</section>

@@ -1,0 +1,20 @@
+<section id="news" class="band tint">
+  <div class="wrap">
+    {% assign papers = site.publications | where_exp: "item", "item.news_date" %}
+    {% assign news = papers | concat: site.data.news | sort: "news_date" | reverse %}
+    {% if page.home %}
+      <h2>News</h2>
+      {% assign recent = news | slice: 0, 10 %}
+      {% include near/timeline.html items=recent %}
+      <p class="more-link"><a href="/news/" aria-label="Show more news">Show more <span aria-hidden="true">→</span></a></p>
+    {% else %}
+      <h1>All News</h1>
+      {% assign years = news | group_by_exp: "item", "item.news_date | date: '%Y'" %}
+      {% for year in years %}
+        <h2 class="news-year" id="year-{{ year.name }}">{{ year.name }}</h2>
+        {% include near/timeline.html items=year.items %}
+      {% endfor %}
+      <p class="more-link"><a href="/#news"><span aria-hidden="true">←</span> Back to latest news</a></p>
+    {% endif %}
+  </div>
+</section>

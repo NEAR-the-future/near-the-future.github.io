@@ -1,0 +1,20 @@
+<section class="band tint" id="resources">
+  <div class="wrap">
+    {% if page.home %}<h2>Resources</h2>{% else %}<h1>Resources</h1>{% endif %}
+    {% assign resources = site.data.resources %}
+    {% if page.home %}{% assign resources = resources | slice: 0, 10 %}{% endif %}
+    <div class="tools">
+      {% for tool in resources %}
+        <article>
+          <h3><a href="{{ tool.url | escape }}">{{ tool.title | escape }} ↗</a></h3>
+          <p>{{ tool.description | escape }}</p>
+        </article>
+      {% endfor %}
+    </div>
+    {% if page.home %}
+      <p class="more-link"><a href="/resources/" aria-label="Show more resources">Show more <span aria-hidden="true">→</span></a></p>
+    {% else %}
+      <p class="more-link"><a href="/#resources"><span aria-hidden="true">←</span> Back to featured resources</a></p>
+    {% endif %}
+  </div>
+</section>

@@ -1,0 +1,60 @@
+<section id="gallery" class="band">
+  <div class="wrap">
+    <h2>Gallery</h2>
+    {% assign photos = site.data.gallery | sort: 'date' %}
+    {% assign months = photos | group_by_exp: "photo", "photo.date | slice: 0, 7" %}
+    {% assign years = months | group_by_exp: "month", "month.name | slice: 0, 4" %}
+    <div class="gallery-timeline">
+      <div class="founding">
+        <time datetime="2024-11">Nov 2024</time>
+        <span>Lab founded</span>
+      </div>
+      <div class="month-picker" hidden>
+        <div class="month-rail" style="--months:{{ months.size }}">
+          <div class="year-labels">
+            {% for year in years %}
+              <button type="button" style="grid-column:span {{ year.size }}" data-year="{{ year.name }}" aria-controls="gallery-photos">{{ year.name }}</button>
+            {% endfor %}
+          </div>
+          <input type="range" min="0" max="{{ months.size | minus: 1 }}" step="1" aria-label="Gallery month" aria-controls="gallery-photos">
+          <div class="month-labels">
+            {% for month in months %}
+              {% assign milestone = month.items | where_exp: "item", "item.milestone" | first %}
+              {% assign stamp = month.name | append: '-01' %}
+              <button type="button" data-month="{{ month.name }}" aria-controls="gallery-photos" aria-label="{{ stamp | date: '%B %Y' }}{% if milestone %}, {{ milestone.milestone }}{% endif %}">
+                <time datetime="{{ month.name }}">{{ stamp | date: "%b" }}</time>
+                {% if milestone %}<span>{{ milestone.timeline_label | default: milestone.milestone }}</span>{% endif %}
+              </button>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+      <div class="timeline-now">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 5 7 7-7 7m8-14 7 7-7 7"/></svg>
+        Now
+      </div>
+    </div>
+    <div class="photos" id="gallery-photos" aria-live="polite">
+      {% for photo in photos %}
+        {% if photo.milestone %}
+          {% assign src = '/assets/near/' | append: photo.file %}
+        {% else %}
+          {% assign src = '/images/people/dinner_gathering/' | append: photo.file %}
+        {% endif %}
+        <a href="{{ src }}" data-month="{{ photo.date | slice: 0, 7 }}"{% if photo.milestone %} class="milestone"{% endif %}>
+          <figure>
+            <img loading="lazy" src="{{ src }}" alt="{{ photo.label }}">
+            <figcaption>
+              {% if photo.milestone %}
+                <strong>{{ photo.milestone }}</strong> · <time datetime="{{ photo.date }}">{{ photo.date | append: '-01' | date: "%B %Y" }}</time>
+              {% else %}
+                <time datetime="{{ photo.date }}">{{ photo.date | date: "%B %-d, %Y" }}</time>
+                <span>{{ photo.label }}</span>
+              {% endif %}
+            </figcaption>
+          </figure>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>

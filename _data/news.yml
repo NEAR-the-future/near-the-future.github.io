@@ -1,0 +1,7 @@
+# Non-publication news joins the dated announcements in _publications.
+- news_date: "2026-12-11"
+  announcement: >-
+    Our collaborator <strong>Dr. Lu Shi</strong> gave an invited talk titled
+    “Koopman Learning for Nonlinear Robotic Systems with Uncertain Time-Varying Dynamics”
+    on our joint work at the <a href="https://y-susuki.github.io/kot3/">3rd International
+    Workshop on Koopman Operator Theory (KOT3)</a> in Kyoto, Japan.

@@ -1,0 +1,44 @@
+- name: Dr. Lu Shi
+  role: Senior Researcher @Nvidia
+  photo: lu_shi.jpg
+  row: featured
+- name: Dr. Chen Zheng
+  role: Research Associate Professor @PKU
+  photo: chen_zheng.jpg
+  row: featured
+- name: Dr. Tianfang Zhu
+  role: Postdoc Fellow @THU
+  initials: TZ
+  row: featured
+- name: Ray Ming-rui Sun
+  role: Artist @Harvard FAS CAMLab, Xnppears Studio
+  photo: mingrui_sun.webp
+  row: featured
+- name: Chenrui Feng
+  role: Research Engineer
+  interests: Embedded Systems, Simulator, Dynamics and Control, Prototyping
+  photo: Chenrui_Feng.png
+- name: Xingchi Jiao
+  role: Research Engineer
+  interests: Hardware, Embedded Systems, Neuromorphic Computing, Prototyping
+  photo: Xingchi_Jiao.jpg
+- name: Chen Yang
+  role: Research Intern
+  interests: Dynamics and Control, Embedded Systems, Machine Learning
+  photo: Chen_Yang.png
+- name: Alberto Bellagamba
+  role: Research Intern
+  interests: Reinforcement Learning, Simulator
+  photo: Alberto_Bellagamba.png
+- name: Yuxuan Wang
+  role: Research Intern
+  interests: Machine Learning, Butterfly Morphology, Prototyping
+  photo: Yuxuan_Wang.png
+- name: Yuan Cao
+  role: Research Intern
+  interests: Dynamics and Control, Machine Learning
+  photo: Yuan_Cao.jpg
+- name: Javonn Wong
+  role: Bachelor's Thesis
+  interests: Mechanical Design, Prototyping
+  photo: Javonn_Wong.jpeg

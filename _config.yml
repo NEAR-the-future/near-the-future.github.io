@@ -10,6 +10,7 @@
 locale                   : "en-US"
 site_theme               : "default" # The available themes options are "default", "air", "sunrise", "mint", "dirt" and "contrast"
 title                    : "NEAR Lab"
+show_collaborators       : false # Set to true to restore the Collaborators row in People.
 title_separator          : "-"
 name                     : &name "Weibin Gu"
 description              : &description "Neuro-Embodied Adaptive Robotics (NEAR) Lab"   # Update this with a general description of your site, this is the default if not overridden by a page
@@ -185,6 +186,8 @@ exclude:
   - gulpfile.js
   - LICENSE
   - local
+  # Only the small WebP previews are needed for the publication list.
+  - images/publications
   - log
   - node_modules
   - package.json*

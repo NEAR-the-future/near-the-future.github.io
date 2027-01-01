@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 145" fill="none">
+  <title>Butterfly with closed discal cells and branching wing veins</title>
+  <defs>
+    <linearGradient id="rim" x2=".3" y2="1">
+      <stop stop-color="#062e45"/><stop offset=".6" stop-color="#025364"/><stop offset="1" stop-color="#147c76"/>
+    </linearGradient>
+    <radialGradient id="jade" cx="83%" cy="92%" r="105%">
+      <stop stop-color="#063c50"/><stop offset=".48" stop-color="#007e7b"/>
+      <stop offset=".85" stop-color="#43c5a6"/><stop offset="1" stop-color="#a2ebc6"/>
+    </radialGradient>
+    <linearGradient id="mint" x1=".7" y1="0" x2=".35" y2="1">
+      <stop stop-color="#00415b"/><stop offset=".55" stop-color="#09988d"/><stop offset="1" stop-color="#91e2ba"/>
+    </linearGradient>
+    <g id="wing" stroke-linejoin="round" stroke-linecap="round">
+      <!-- Hindwing -->
+      <path fill="url(#rim)" d="M108 66C74 52 33 64 51 93Q51 103 62 106Q65 115 76 115Q84 119 88 132Q91 135 91 118Q104 115 108 66Z"/>
+      <path fill="url(#mint)" d="M108 67C84 58 41 67 57 91Q57 98 68 101Q74 108 86 110Q100 113 108 67Z"/>
+      <g stroke="#ccffeb" stroke-width="1.05">
+        <path d="M107 68Q91 71 78 78Q79 84 87 87Q96 82 107 68Z" fill="#007779"/>
+        <path d="M78 78Q65 77 53 81M80 83Q67 84 56 91M84 86Q72 91 65 100M87 87Q80 98 77 107M95 81Q89 98 87 111M101 75Q100 93 96 104"/>
+      </g>
+      <!-- Forewing venation follows the simplified plan in AirPulse Fig. 1E. -->
+      <path fill="url(#rim)" d="M109 67C92 39 49 14 23 13Q16 13 19 22Q22 37 29 43Q30 52 41 57Q44 66 56 68Q62 75 76 74Q93 73 109 69Z"/>
+      <path fill="url(#jade)" d="M108 67C84 40 48 21 28 19Q31 30 35 34Q34 42 42 46Q44 54 52 56Q55 62 65 63Q72 69 83 69L108 68Z"/>
+      <g stroke="#e0fff2">
+        <!-- Elongated cell, closed distally by the discocellular crossveins. -->
+        <path stroke-width="1.45" fill="#006b70" fill-opacity=".66" d="M107 67C96 55 77 40 65 37Q67 40 65 43Q66 46 65 48L69 52Q80 57 107 67Z"/>
+        <!-- Subcostal and radial branches -->
+        <path stroke-width="1.05" d="M107 67Q101 58 94 51Q68 27 42 19M73 40Q56 28 34 19M65 37Q47 26 27 22M65 37Q57 36 51 34Q41 30 29 29M51 34Q40 35 32 38"/>
+        <!-- Median, cubital and anal veins -->
+        <path stroke-width="1.15" d="M65 43Q50 40 36 44M65 48Q55 47 42 51M69 52Q54 54 49 58M76 55Q66 59 57 64M86 59Q77 65 67 69M105 67Q90 66 79 71"/>
+      </g>
+      <g fill="#d7ffeb">
+        <path d="M23 17Q28 18 30 21Q24 21 23 17M24 25L30 28Q25 29 24 25M28 33L33 36Q29 37 28 33M33 43L38 46Q34 47 33 43M40 52L46 54Q41 55 40 52M49 60L54 61Q50 64 49 60M60 66L65 67Q61 70 60 66M54 92Q57 96 61 98Q55 98 54 92M65 103Q70 106 75 107Q70 110 65 103"/>
+        <circle cx="26" cy="31" r="1"/><circle cx="36" cy="49" r="1"/><circle cx="55" cy="65" r="1"/>
+        <circle cx="87" cy="114" r="3.1"/><circle cx="79" cy="111" r="1.4"/>
+      </g>
+      <circle cx="87" cy="114" r="1.7" fill="#067f78"/>
+      <path d="M110 56Q108 39 96 29" stroke="#045667" stroke-width="1.45"/>
+      <path d="M96 29l-2 -2" stroke="#045667" stroke-width="3"/>
+    </g>
+  </defs>
+  <g transform="rotate(-8 110 72)">
+    <use href="#wing"/><use href="#wing" transform="translate(220 0) scale(-1 1)"/>
+    <path d="M110 54Q103 60 107 72L110 100L113 72Q117 60 110 54" fill="#083b48" stroke="#c8f4d9" stroke-width=".75"/>
+    <circle cx="110" cy="54" r="3.2" fill="#073949"/>
+  </g>
+</svg>

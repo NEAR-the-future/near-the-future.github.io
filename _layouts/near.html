@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.title }}{% if page.home %} · Neuro-Embodied Adaptive Robotics{% endif %}</title>
+  <meta name="description" content="{{ page.excerpt | default: site.description | strip_html | strip | escape }}">
+  <link rel="icon" href="/assets/near/wing.svg" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/near/fonts/oxanium-latin-wght-normal.woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/near/oxanium.css">
+  <link rel="stylesheet" href="/assets/near/site.css">
+  <script>try { if (localStorage.getItem('near-theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}</script>
+  <script defer src="/assets/near/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{% assign start = '/' %}{% if page.home %}{% assign start = '' %}{% endif %}
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="{{ start }}#home"><img src="/assets/near/wing.svg" alt="" width="46" height="36">NEAR Lab</a>
+    <nav aria-label="Main navigation" id="menu">
+      {% assign sections = 'Home News Research People Publications Resources Gallery Contact' | split: ' ' %}
+      {% for name in sections %}
+        {% assign id = name | downcase %}
+        <a href="{{ start }}#{{ id }}"{% if page.section == id %} aria-current="location"{% endif %}>{{ name }}</a>
+      {% endfor %}
+    </nav>
+    <button class="theme" aria-label="Dark mode" aria-pressed="false">
+      <svg class="moon" viewBox="0 0 24 24"><path d="M20.7 14A9 9 0 0 1 10 3.3 9 9 0 1 0 20.7 14Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+    </button>
+    <button class="toggle" aria-expanded="false" aria-controls="menu" aria-label="Navigation menu"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
+  </div>
+</header>
+<main id="main">
+{{ content }}
+</main>
+<footer>
+  <div class="wrap"><span>© {{ site.time | date: '%Y' }} NEAR Lab · Beijing, China</span><a href="#main">Back to top ↑</a></div>
+</footer>
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <div class="viewer-bar"><h2 id="viewer-title"></h2><button aria-label="Close" class="close">×</button></div>
+  <div class="media"></div>
+  <div class="viewer-tools"></div>
+</dialog>
+</body>
+</html>

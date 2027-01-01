@@ -1,0 +1,16 @@
+- title: Bio-inspired robotics
+  icon: flight
+  description: >-
+    How do butterflies turn in midair? We use robots to study wing shape, configuration, and flapping kinematics. We also ask how neural circuits called central pattern generators might coordinate wingbeats.
+- title: Multiphysics modeling
+  icon: dynamics
+  description: >-
+    How do compliant wings interact with the air? We combine first-principles models with data, then use these hybrid models to analyze fluid–structure interaction, simulate flight dynamics, and design controllers.
+- title: Robust adaptive control
+  icon: control
+  description: >-
+    How can robots stay in control when conditions change? We use robot learning to develop controllers that help autonomous robots counter wind gusts, adapt to changing loads, and recover from collisions.
+- title: Neuromorphic systems
+  icon: neuron
+  description: >-
+    How much intelligence can a tiny robot carry? We study how lightweight neural architectures such as spiking neural networks support onboard sensing, learning, and control under tight size, weight, and power (SWaP) constraints.

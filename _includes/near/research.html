@@ -1,0 +1,39 @@
+<section class="band" id="research">
+  <div class="wrap">
+    {% if page.home %}<h2>Research</h2>{% else %}<h1>Research</h1>{% endif %}
+    <div class="directions">
+      {% for direction in site.data.directions %}
+      <article>
+        <img src="/assets/near/{{ direction.icon }}.svg" alt="" width="220" height="145" loading="lazy">
+        <h3 id="topic-{{ direction.icon }}">{{ direction.title }}</h3>
+        <p>{{ direction.description }}</p>
+        <button hidden class="topic-toggle" aria-expanded="false" aria-controls="projects-{{ direction.icon }}" aria-describedby="topic-{{ direction.icon }}">
+          <span>Show more</span><span>Show less</span>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+      </article>
+      <div class="research-panel" id="projects-{{ direction.icon }}" role="region" aria-labelledby="topic-{{ direction.icon }}">
+        <div class="projects">
+          {% assign demos = site.data.demos | where: "topic", direction.icon %}
+          {% for demo in demos %}
+            {% assign paper = site.publications | where: "demo", demo.id | first %}
+            <div class="project" id="{{ demo.id }}">
+              <h4>{{ demo.title }}</h4>
+              <p>{{ demo.text }}</p>
+              <a class="play" href="https://drive.google.com/file/d/{{ demo.video }}/view?usp=sharing" data-video="{{ demo.video }}" data-title="{{ demo.title }}">
+                {% include near/play-icon.svg %}{{ demo.label }}
+              </a>
+              {% if paper %}<a href="{{ paper.paperurl }}">Read the paper →</a>{% endif %}
+            </div>
+          {% else %}
+            <div class="project">Coming soon</div>
+          {% endfor %}
+        </div>
+        <button hidden class="close-projects" aria-describedby="topic-{{ direction.icon }}">
+          Show less <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg>
+        </button>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>

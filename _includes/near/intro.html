@@ -1,0 +1,34 @@
+<section id="home">
+  <div class="wrap">
+    <div class="welcome">
+      <h1>Welcome to <span>NEAR Lab</span></h1>
+      <p><b>N</b>euro-<b>E</b>mbodied <b>A</b>daptive <b>R</b>obotics</p>
+    </div>
+    <div class="intro">
+      <div class="copy">
+        <p class="question">How can a robot’s body become part of its intelligence?</p>
+        <p><strong>NEAR Lab</strong> is currently based at the <a href="https://air.tsinghua.edu.cn/en/">Institute for AI Industry Research (AIR)</a>, Tsinghua University. Led by <a href="#weibin">Dr. Weibin Gu</a>, we bring together bio-inspired design, modeling and control, and artificial intelligence.</p>
+        <p>Take <a href="#airpulse">AirPulse</a>, our 26-gram tailless flapping-wing robot. Inspired by butterflies, it flaps its compliant, low-aspect-ratio wings at a low frequency. Its onboard controller senses motion and adjusts each stroke for stable climbs and turns in untethered flight.</p>
+        <p>Our goal is to build trustworthy, autonomous robots that learn from experience and adapt as naturally as living systems so they can live and work safely alongside us. That’s the future we want to bring <strong>NEAR</strong>.</p>
+        <div class="actions">
+          <a href="#research">{% include near/book-icon.svg %}<span><span class="explore">Explore </span>research</span></a>
+          {% assign airpulse = site.data.demos | where: "id", "airpulse" | first %}
+          <a class="play" href="https://drive.google.com/file/d/{{ airpulse.homepage_video }}/view?usp=sharing" data-video="{{ airpulse.homepage_video }}" data-title="AirPulse in flight">{% include near/play-icon.svg %}Watch AirPulse</a>
+          <a href="https://github.com/{{ site.author.github }}">{% include near/mark-github-icon.svg %}GitHub</a>
+        </div>
+      </div>
+      {% assign group_photo = site.data.gallery | where: 'file', '735.jpg' | first %}
+      <figure class="team-photo">
+        <a href="#gallery">
+          <img src="/images/people/dinner_gathering/{{ group_photo.file }}" width="1600" height="900" alt="NEAR Lab members gathered around a table at dinner" fetchpriority="high">
+        </a>
+        <figcaption>{{ group_photo.label }} · {{ group_photo.date | date: "%B %-d, %Y" }} <a href="#gallery">Gallery →</a></figcaption>
+      </figure>
+    </div>
+    <aside class="invite">
+      {% include near/people-icon.svg %}
+      <p><strong>Join NEAR Lab!</strong> We welcome students and collaborators who want to build and test robots with us.</p>
+      <a href="#contact">Get in touch <span aria-hidden="true">→</span></a>
+    </aside>
+  </div>
+</section>

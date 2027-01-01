@@ -1,0 +1,32 @@
+<section id="publications" class="band">
+  <div class="wrap">
+    {% if page.home %}<h2>Publications</h2>{% else %}<h1>Publications</h1>{% endif %}
+    {% assign papers = site.publications | sort: "date" | reverse %}
+    {% if page.home %}{% assign papers = papers | slice: 0, 10 %}{% endif %}
+    {% for paper in papers %}
+    <article class="publication">
+      <a href="{{ paper.paperurl }}" tabindex="-1" aria-hidden="true"><img loading="lazy" src="/assets/near/thumbs/{{ paper.figure }}" alt=""></a>
+      <div>
+        <h3><a href="{{ paper.paperurl }}">
+          {%- assign words = paper.title | split: ' ' -%}
+          {%- for word in words -%}
+            {%- if word contains '-' -%}<span>{{ word | escape }}</span>{%- else -%}{{ word | escape }}{%- endif -%}
+            {%- unless forloop.last %}{{ ' ' }}{% endunless -%}
+          {%- endfor -%}
+        </a></h3>
+        <p>{{ paper.authors }}</p>
+        <strong>{{ paper.venue }} · {{ paper.date | date: "%Y" }}</strong>
+        <div class="links">
+          <a href="{{ paper.paperurl }}">{% if paper.paperurl contains 'arxiv.org/' %}arXiv{% else %}Paper{% endif %} ↗</a>
+          {% if paper.codeurl %}<a href="{{ paper.codeurl }}">Code ↗</a>{% endif %}
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+    {% if page.home %}
+      <p class="more-link"><a href="/publications/" aria-label="Show more publications">Show more <span aria-hidden="true">→</span></a></p>
+    {% else %}
+      <p class="more-link"><a href="/#publications"><span aria-hidden="true">←</span> Back to latest publications</a></p>
+    {% endif %}
+  </div>
+</section>
